@@ -4,478 +4,632 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Becoming Project</title>
+<meta name="theme-color" content="#FCE2EC">
+<title>My Little World</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #f8efe7;
-  color: #502333;
-  font-family: Arial, sans-serif;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#FCE2EC;
+ color:#594550;
+ font-family:Arial,sans-serif;
 }
-header {
-  background: #651c35;
-  color: #fff4e6;
-  padding: 32px 24px;
+.desktop{
+ max-width:1100px;
+ margin:auto;
+ padding:16px;
 }
-h1,h2,h3 {
-  font-family: Georgia, serif;
-  font-weight: normal;
+.toolbar,.taskbar{
+ background:#FFF9F0;
+ border:1px solid #785B6B;
+ padding:12px;
+ display:flex;
+ justify-content:space-between;
+ font-weight:bold;
 }
-h1 { font-size: 38px; margin: 12px 0; }
-h2 { font-size: 30px; }
-small { letter-spacing: 2px; }
-nav {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 16px;
-  background: #fffaf4;
+.welcome{
+ text-align:center;
+ padding:25px 10px;
 }
-button {
-  background: #782e46;
-  color: white;
-  border: 0;
-  padding: 12px 16px;
-  border-radius: 20px;
-  cursor: pointer;
-  font-size: 14px;
+h1{
+ color:#A44C78;
+ font-size:clamp(24px,4vw,38px);
+ margin:10px 0;
 }
-nav button { white-space: nowrap; }
-nav button.active {
-  background: #d9b3a2;
-  color: #502333;
+.welcome p{color:#865873}
+.icons{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:22px 8px;
+ margin:15px 0 28px;
 }
-main {
-  max-width: 1200px;
-  margin: auto;
-  padding: 24px;
+.shortcut{
+ background:none;
+ border:none;
+ color:#594550;
+ font:inherit;
+ cursor:pointer;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:8px;
 }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
-  gap: 16px;
+.symbol{
+ width:60px;
+ height:60px;
+ border:1px solid #785B6B;
+ border-radius:6px;
+ display:grid;
+ place-items:center;
+ font-size:32px;
 }
-.card {
-  background: #fffaf5;
-  border: 1px solid #e5cfc5;
-  padding: 22px;
-  border-radius: 14px;
-  margin-bottom: 16px;
+.shortcut:active .symbol{
+ transform:scale(.94);
 }
-.wine {
-  background: #651c35;
-  color: #fff4e6;
+.window{
+ background:#FFF9F0;
+ border:2px solid #785B6B;
+ border-radius:6px;
+ overflow:hidden;
+ margin-bottom:16px;
 }
-input, textarea {
-  font: inherit;
-  color: #502333;
-  background: #fffaf5;
-  border: 1px solid #d9b3a2;
-  border-radius: 8px;
-  padding: 12px;
+.titlebar{
+ padding:12px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ font-weight:bold;
 }
-input:not([type=checkbox]),textarea {
-  width: 100%;
-  margin: 6px 0;
+.content{padding:16px}
+.pink{background:#F5BBD3}
+.peach{background:#FFD5B8}
+.blue{background:#C3E2F7}
+.green{background:#D3E9BF}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.controls button{
+ background:none;
+ border:none;
+ color:#594550;
+ padding:0 5px;
+ font-weight:bold;
 }
-textarea { min-height: 180px; }
-input[type=checkbox] {
-  accent-color: #782e46;
-  width: 20px;
-  height: 20px;
+.task{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:11px 0;
 }
-.task {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 0;
-  border-bottom: 1px solid #eadbd2;
+.task span{
+ flex:1;
+ overflow-wrap:anywhere;
 }
-.task span { flex: 1; overflow-wrap: anywhere; }
-.done { text-decoration: line-through; opacity: .5; }
-.delete {
-  background: transparent;
-  color: #782e46;
-  padding: 8px;
+.completed{
+ text-decoration:line-through;
+ opacity:.55;
 }
-progress {
-  width: 100%;
-  height: 12px;
-  accent-color: #b78b60;
+input[type=checkbox]{
+ accent-color:#D88BAB;
+ width:21px;
+ height:21px;
+ flex-shrink:0;
 }
-.calendar {
-  display: grid;
-  grid-template-columns: repeat(7,1fr);
-  gap: 4px;
+input:not([type=checkbox]),textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid #B99BA9;
+ background:#FFFDFA;
+ color:#594550;
+ border-radius:4px;
+ margin:8px 0;
+ font-size:16px;
 }
-.day {
-  background: #f0ddd4;
-  color: #502333;
-  border-radius: 6px;
-  min-height: 55px;
-  padding: 8px 2px;
+textarea{min-height:150px;resize:vertical}
+.action{
+ background:#F5BBD3;
+ border:1px solid #785B6B;
+ color:#594550;
+ border-radius:4px;
+ padding:9px 14px;
+ margin:4px 4px 4px 0;
 }
-.selected { outline: 2px solid #782e46; }
-footer {
-  text-align: center;
-  padding: 24px;
-  color: #986f75;
-  font-family: Georgia,serif;
-  font-style: italic;
+.delete{
+ border:none;
+ background:none;
+ color:#98657E;
+ font-size:20px;
+}
+.progress{
+ display:flex;
+ gap:4px;
+ margin-top:9px;
+}
+.progress i{
+ flex:1;
+ height:14px;
+ background:#EAE0DC;
+ border-radius:2px;
+}
+.progress i.filled{background:#A9CB97}
+.columns{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+}
+.calendar{
+ display:grid;
+ grid-template-columns:repeat(7,1fr);
+ gap:5px;
+ margin-top:15px;
+}
+.day{
+ border:1px solid #B99BA9;
+ background:#FCE2EC;
+ color:#594550;
+ min-height:46px;
+ border-radius:3px;
+}
+.selected{
+ background:#F5BBD3;
+ outline:2px solid #A44C78;
+}
+.weekday{
+ text-align:center;
+ font-size:12px;
+}
+.quote{
+ text-align:center;
+ padding:10px;
+ font-style:italic;
+ line-height:1.6;
+}
+.star{
+ color:#A44C78;
+ font-size:28px;
+}
+footer{
+ text-align:center;
+ font-size:12px;
+ padding:15px;
+}
+@media(max-width:500px){
+ .columns{grid-template-columns:1fr}
+ .shortcut{font-size:12px}
+ .symbol{width:48px;height:48px}
+ .desktop{padding:10px}
 }
 </style>
 </head>
 <body>
+<div class="desktop">
+<div class="toolbar">
+ <span>♡ NAMI OS — 2027</span>
+ <span id="clock"></span>
+</div>
 
-<header>
-<small>PERSONAL HQ · 2027</small>
-<h1>The Becoming Project</h1>
-<p>Designing a life I am excited to wake up to.</p>
-</header>
+<div class="welcome">
+ <h1>Welcome to my little world!</h1>
+ <p>Creating a life I love, one day at a time.</p>
+</div>
 
-<nav id="nav"></nav>
+<div class="icons" id="icons"></div>
 <main id="app"></main>
 
-<footer>Discipline. Elegance. Independence. Ambition.</footer>
+<div class="taskbar">
+ <button class="action" onclick="openPage('Home')">
+ ♡ Start
+ </button>
+ <span style="align-self:center">
+ My little world ✿
+ </span>
+</div>
+
+<footer>Made for the life I'm becoming.</footer>
+</div>
 
 <script>
-const key = "becoming-project-v1";
-let data = {};
-try {
-  data = JSON.parse(localStorage.getItem(key)) || {};
-} catch(e) {}
+const key="becoming-project-v1";
+let data={};
+try{
+ data=JSON.parse(localStorage.getItem(key))||{};
+}catch(e){}
 
-function save() {
-  try {
-    localStorage.setItem(key, JSON.stringify(data));
-  } catch(e) {
-    alert("Unable to save. Check browser storage settings.");
-  }
+function save(){
+ try{
+ localStorage.setItem(key,JSON.stringify(data));
+ }catch(e){
+ alert("Saving failed. Please export a backup.");
+ }
 }
 
-const tabs = [
-  "Overview","Today","Habits","Calendar",
-  "Dentistry","Finances","Health & Beauty",
-  "Personal Growth","Social Life","Journal"
+function dateKey(d=new Date()){
+ return d.getFullYear()+"-"+
+ String(d.getMonth()+1).padStart(2,"0")+"-"+
+ String(d.getDate()).padStart(2,"0");
+}
+
+const defaultHabits=[
+ "Morning prayer",
+ "Get dressed & look cute",
+ "Nutritious breakfast",
+ "Dental revision",
+ "Outdoor walk",
+ "Read 10 pages",
+ "Practise Mandarin",
+ "Evening self-care"
 ];
 
-const defaults = {
-  "Goals": [
-    "Become a confident dentist",
-    "Achieve financial independence",
-    "Become my healthiest self",
-    "Improve my communication skills",
-    "Build a fulfilling social life"
-  ],
-  "Habits": [
-    "Morning prayer",
-    "Get dressed and look polished",
-    "Eat a nutritious breakfast",
-    "Outdoor walk",
-    "Dental revision",
-    "Read 10 pages",
-    "Practise Mandarin",
-    "Evening self-care"
-  ],
-  "Dentistry": [
-    "Review clinical cases",
-    "Revise dental procedures",
-    "Develop clinical confidence",
-    "Explore dentistry and technology"
-  ],
-  "Personal Growth": [
-    "Read more books",
-    "Learn Mandarin",
-    "Improve communication",
-    "Develop new skills"
-  ]
-};
+const shortcuts=[
+ ["My day","☀","pink"],
+ ["Dream life","♡","peach"],
+ ["Calendar","▦","blue"],
+ ["Dentistry","✚","green"],
+ ["Money","$","green"],
+ ["Glow up","✧","pink"],
+ ["Brain dump","✎","peach"],
+ ["My journal","▤","blue"],
+ ["Habits","✓","green"],
+ ["Learning","✿","peach"],
+ ["Social life","☆","blue"],
+ ["Home","⌂","pink"]
+];
 
-function dateKey(d = new Date()) {
-  return d.getFullYear()+"-"+
-  String(d.getMonth()+1).padStart(2,"0")+"-"+
-  String(d.getDate()).padStart(2,"0");
+let page="Home";
+let month=new Date();
+let selected=dateKey();
+
+function el(tag,text,cls){
+ const node=document.createElement(tag);
+ if(text!==undefined)node.textContent=text;
+ if(cls)node.className=cls;
+ return node;
 }
 
-let today = dateKey();
-let current = "Overview";
-let month = new Date();
-let selected = today;
-
-function el(tag,text,cls) {
-  const e = document.createElement(tag);
-  if(text !== undefined) e.textContent = text;
-  if(cls) e.className = cls;
-  return e;
+function button(text,fn,cls="action"){
+ const b=el("button",text,cls);
+ b.onclick=fn;
+ return b;
 }
 
-function btn(text,action,cls) {
-  const b = el("button",text,cls);
-  b.onclick = action;
-  return b;
+function openPage(name){
+ page=name;
+ render();
 }
 
-function card(title,cls="card") {
-  const c = el("section",undefined,cls);
-  c.append(el("h3",title));
-  return c;
+function windowBox(title,color="pink"){
+ const w=el("section",undefined,"window");
+ const bar=el("div",undefined,"titlebar "+color);
+ bar.append(el("span",title));
+ const controls=el("div",undefined,"controls");
+ const content=el("div",undefined,"content");
+ controls.append(
+ button("_",()=>{
+ content.hidden=!content.hidden;
+ },""),
+ button("□",()=>{
+ content.hidden=false;
+ w.scrollIntoView({block:"start"});
+ },""),
+ button("×",()=>{
+ w.hidden=true;
+ },"")
+ );
+ bar.append(controls);
+ w.append(bar,content);
+ return {w,content};
 }
 
-function tasks(title,id,initial=[]) {
-  if(!Array.isArray(data[id])) {
-    data[id] = initial.map(text=>({text,done:false}));
-    save();
-  }
-  const c = card(title);
-  const list = data[id];
-  const count = list.filter(x=>x.done).length;
-  c.append(el("p",count+" / "+list.length+" completed"));
-  const progress = el("progress");
-  progress.max = list.length || 1;
-  progress.value = count;
-  c.append(progress);
-
-  list.forEach((item,i)=>{
-    const row = el("div",undefined,"task");
-    const check = el("input");
-    check.type = "checkbox";
-    check.checked = item.done;
-    check.onchange = ()=>{
-      item.done = check.checked;
-      save(); render();
-    };
-    const label = el("span",item.text,item.done?"done":"");
-    label.onclick = ()=>{
-      const value = prompt("Edit task",item.text);
-      if(value && value.trim()) {
-        item.text=value.trim();
-        save(); render();
-      }
-    };
-    row.append(check,label,btn("×",()=>{
-      list.splice(i,1);
-      save(); render();
-    },"delete"));
-    c.append(row);
-  });
-
-  const input = el("input");
-  input.placeholder = "Add something...";
-  const add = ()=>{
-    if(input.value.trim()) {
-      list.push({text:input.value.trim(),done:false});
-      save(); render();
-    }
-  };
-  input.onkeydown = e=>{
-    if(e.key==="Enter") add();
-  };
-  c.append(input,btn("+ Add",add));
-  return c;
+function progress(n,total){
+ const p=el("div",undefined,"progress");
+ for(let i=0;i<20;i++){
+ p.append(el("i",undefined,
+ i<Math.round(n/Math.max(total,1)*20)
+ ?"filled":""));
+ }
+ return p;
 }
 
-function notes(title,id,placeholder) {
-  const c = card(title);
-  const area = el("textarea");
-  area.placeholder = placeholder;
-  area.value = data[id] || "";
-  area.oninput = ()=>{
-    data[id]=area.value;
-    save();
-  };
-  c.append(area);
-  return c;
+function tasks(title,id,defaults=[],color="pink"){
+ if(!Array.isArray(data[id])){
+ data[id]=defaults.map(text=>({text,done:false}));
+ save();
+ }
+ const {w,content}=windowBox(title,color);
+ const list=data[id];
+
+ list.forEach((item,i)=>{
+ const row=el("div",undefined,"task");
+ const check=el("input");
+ check.type="checkbox";
+ check.checked=!!item.done;
+ check.setAttribute("aria-label",item.text);
+ check.onchange=()=>{
+ item.done=check.checked;
+ save();render();
+ };
+ const label=el("span",item.text,
+ item.done?"completed":"");
+ label.onclick=()=>{
+ const v=prompt("Edit task",item.text);
+ if(v&&v.trim()){
+ item.text=v.trim();
+ save();render();
+ }
+ };
+ row.append(check,label,button("×",()=>{
+ list.splice(i,1);
+ save();render();
+ },"delete"));
+ content.append(row);
+ });
+
+ const n=list.filter(x=>x.done).length;
+ content.append(
+ el("p","Progress: "+n+" / "+list.length),
+ progress(n,list.length)
+ );
+
+ const input=el("input");
+ input.placeholder="Add a new item...";
+ const add=()=>{
+ if(input.value.trim()){
+ list.push({text:input.value.trim(),done:false});
+ save();render();
+ }
+ };
+ input.onkeydown=e=>{
+ if(e.key==="Enter")add();
+ };
+ content.append(input,button("+ Add",add));
+ return w;
 }
 
-function calendar() {
-  const c = card(month.toLocaleDateString("en-GB",{
-    month:"long",year:"numeric"
-  }));
-  c.append(
-    btn("←",()=>{
-      month.setMonth(month.getMonth()-1,1);
-      render();
-    }),
-    btn("Today",()=>{
-      month=new Date();
-      selected=today;
-      render();
-    }),
-    btn("→",()=>{
-      month.setMonth(month.getMonth()+1,1);
-      render();
-    })
-  );
-  const g = el("div",undefined,"calendar");
-  ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]
-  .forEach(d=>g.append(el("p",d)));
-  const y=month.getFullYear(),m=month.getMonth();
-  const offset=(new Date(y,m,1).getDay()+6)%7;
-  for(let i=0;i<offset;i++) g.append(el("div"));
-  const days=new Date(y,m+1,0).getDate();
-  for(let d=1;d<=days;d++) {
-    const id=dateKey(new Date(y,m,d));
-    const events=data["event-"+id] || [];
-    const b=btn(d+(events.length?" •":""),()=>{
-      selected=id;
-      render();
-    },"day"+(selected===id?" selected":""));
-    g.append(b);
-  }
-  c.append(g);
-  return c;
+function notes(title,id,color="peach",hint="Write here..."){
+ const {w,content}=windowBox(title,color);
+ const area=el("textarea");
+ area.placeholder=hint;
+ area.value=data[id]||"";
+ area.oninput=()=>{
+ data[id]=area.value;
+ save();
+ };
+ content.append(area);
+ return w;
 }
 
-function render() {
-  today=dateKey();
-  const nav=document.getElementById("nav");
-  nav.replaceChildren();
-  tabs.forEach(t=>{
-    nav.append(btn(t,()=>{
-      current=t; render();
-    },t===current?"active":""));
-  });
-
-  const app=document.getElementById("app");
-  app.replaceChildren();
-  app.append(el("small",new Date().toLocaleDateString(
-    "en-GB",{weekday:"long",day:"numeric",
-    month:"long",year:"numeric"}).toUpperCase()));
-
-  app.append(el("h2",current==="Today"?
-    "Today's objectives":current));
-
-  if(current==="Overview") {
-    const intro=card("The vision","card wine");
-    intro.append(el("p",
-      "A successful career. A beautiful life. "+
-      "Financial freedom. Meaningful relationships. "+
-      "A stronger, wiser and more confident me."));
-    app.append(intro);
-    const g=el("div",undefined,"grid");
-    g.append(
-      tasks("2027 goals","Goals",defaults.Goals),
-      tasks("Today's priorities","today-"+today),
-      tasks("Upcoming milestones","milestones")
-    );
-    app.append(g);
-  }
-  else if(current==="Today") {
-    app.append(
-      tasks("Top priorities","today-"+today),
-      tasks("Morning","morning-"+today),
-      tasks("Afternoon","afternoon-"+today),
-      tasks("Evening","evening-"+today)
-    );
-  }
-  else if(current==="Habits") {
-    app.append(tasks("Daily non-negotiables",
-      "habits-"+today,defaults.Habits));
-    const c=card("Last seven days");
-    for(let i=6;i>=0;i--) {
-      const d=new Date();
-      d.setDate(d.getDate()-i);
-      const list=data["habits-"+dateKey(d)]||[];
-      const n=list.filter(x=>x.done).length;
-      c.append(el("p",dateKey(d)+" — "+n+
-        " / "+(list.length||defaults.Habits.length)));
-      const p=el("progress");
-      p.max=list.length||defaults.Habits.length;
-      p.value=n;
-      c.append(p);
-    }
-    app.append(c);
-  }
-  else if(current==="Calendar") {
-    app.append(calendar(),
-      tasks("Events — "+selected,"event-"+selected));
-  }
-  else if(current==="Dentistry") {
-    app.append(
-      tasks("Career goals","Dentistry",defaults.Dentistry),
-      tasks("Clinical revision","clinical"),
-      tasks("Job applications","jobs"),
-      notes("Clinical notes","clinical-notes",
-      "Procedures, cases and lessons learned...")
-    );
-  }
-  else if(current==="Finances") {
-    app.append(
-      tasks("Financial goals","money-goals"),
-      notes("Monthly budget — NOK","budget",
-      "Income:\nExpenses:\nSavings:\nDebt:"),
-      tasks("Savings milestones","savings")
-    );
-  }
-  else if(current==="Health & Beauty") {
-    app.append(
-      tasks("Health goals","health"),
-      tasks("Beauty and self-care","beauty"),
-      notes("Wellness journal","wellness",
-      "Nutrition, movement, sleep and self-care...")
-    );
-  }
-  else if(current==="Personal Growth") {
-    app.append(
-      tasks("Learning goals","Personal Growth",
-      defaults["Personal Growth"]),
-      tasks("Reading list","books"),
-      tasks("Mandarin","mandarin"),
-      notes("Ideas and discoveries","ideas","What I learned...")
-    );
-  }
-  else if(current==="Social Life") {
-    app.append(
-      tasks("Upcoming experiences","social"),
-      tasks("Networking goals","network"),
-      notes("Friendships and connections","friends",
-      "People I want to connect with...")
-    );
-  }
-  else if(current==="Journal") {
-    app.append(
-      notes("Daily reflection","journal-"+today,
-      "How am I feeling today?"),
-      notes("Gratitude","gratitude-"+today,
-      "What am I grateful for?"),
-      notes("Manifestations","manifestations",
-      "What am I working towards?"),
-      notes("Weekly review","review",
-      "What went well? What can I improve?")
-    );
-  }
-
-  const backup=card("My data");
-  backup.append(btn("Export backup",()=>{
-    const blob=new Blob([JSON.stringify(data,null,2)],
-      {type:"application/json"});
-    const url=URL.createObjectURL(blob);
-    const a=el("a");
-    a.href=url;
-    a.download="becoming-backup.json";
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-  }));
-  const file=el("input");
-  file.type="file";
-  file.accept=".json";
-  file.style.display="none";
-  file.onchange=async()=>{
-    try {
-      const restored=JSON.parse(await file.files[0].text());
-      if(!restored || typeof restored!=="object" ||
-      Array.isArray(restored)) throw Error();
-      if(confirm("Replace current data with this backup?")){
-        data=restored; save(); render();
-      }
-    } catch(e){alert("Invalid backup file.");}
-  };
-  backup.append(btn("Import backup",()=>file.click()),file);
-  app.append(backup);
+function reminder(){
+ const {w,content}=windowBox("Reminder.txt","blue");
+ content.className="content quote";
+ content.append(
+ el("div","✧","star"),
+ el("p","Make yourself proud."),
+ el("p","Small steps are still progress.")
+ );
+ return w;
 }
+
+function dreamLoading(){
+ const {w,content}=windowBox(
+ "Dream life loading...","green");
+ const goals=data.Goals||[];
+ const n=goals.filter(x=>x.done).length;
+ content.append(
+ el("p","Creating a life I love..."),
+ progress(n,goals.length),
+ el("p",n+" of "+goals.length+" goals completed ♡")
+ );
+ return w;
+}
+
+function calendar(){
+ const {w,content}=windowBox(
+ "Calendar — "+month.toLocaleDateString(
+ "en-GB",{month:"long",year:"numeric"}),"blue");
+ content.append(
+ button("←",()=>{
+ month.setMonth(month.getMonth()-1,1);render();
+ }),
+ button("Today",()=>{
+ month=new Date();selected=dateKey();render();
+ }),
+ button("→",()=>{
+ month.setMonth(month.getMonth()+1,1);render();
+ })
+ );
+ const grid=el("div",undefined,"calendar");
+ ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]
+ .forEach(d=>grid.append(el("div",d,"weekday")));
+
+ const y=month.getFullYear();
+ const m=month.getMonth();
+ const offset=(new Date(y,m,1).getDay()+6)%7;
+ for(let i=0;i<offset;i++)grid.append(el("div"));
+
+ for(let d=1;d<=new Date(y,m+1,0).getDate();d++){
+ const id=dateKey(new Date(y,m,d));
+ const events=data["event-"+id]||[];
+ grid.append(button(d+(events.length?" •":""),()=>{
+ selected=id;render();
+ },"day"+(selected===id?" selected":"")));
+ }
+ content.append(grid);
+ return w;
+}
+
+function backup(){
+ const {w,content}=windowBox("My data","peach");
+ content.append(button("Export backup",()=>{
+ const blob=new Blob([JSON.stringify(data,null,2)],
+ {type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=el("a");
+ a.href=url;
+ a.download="becoming-backup.json";
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }));
+ const file=el("input");
+ file.type="file";
+ file.accept=".json";
+ file.hidden=true;
+ file.onchange=async()=>{
+ try{
+ const v=JSON.parse(await file.files[0].text());
+ if(!v||typeof v!=="object"||Array.isArray(v))
+ throw Error();
+ if(confirm("Restore backup and replace current entries?")){
+ data=v;save();render();
+ }
+ }catch(e){alert("Invalid backup.");}
+ };
+ content.append(button("Import backup",()=>file.click()),file);
+ return w;
+}
+
+function render(){
+ const today=dateKey();
+ const app=document.getElementById("app");
+ app.replaceChildren();
+
+ if(page==="Home"){
+ app.append(tasks("♡ Today's objectives.exe",
+ "habits-"+today,defaultHabits));
+ const cols=el("div",undefined,"columns");
+ cols.append(reminder(),dreamLoading());
+ app.append(cols);
+ app.append(tasks("Today's priorities",
+ "today-"+today,[],"peach"));
+ }
+
+ else if(page==="My day"){
+ app.append(
+ tasks("Today's priorities","today-"+today),
+ tasks("Morning","morning-"+today,[],"peach"),
+ tasks("Afternoon","afternoon-"+today,[],"blue"),
+ tasks("Evening","evening-"+today,[],"green")
+ );
+ }
+
+ else if(page==="Dream life"){
+ app.append(
+ tasks("My 2027 goals","Goals",[
+ "Build a successful career",
+ "Achieve financial independence",
+ "Become my healthiest self",
+ "Build a fulfilling life"
+ ]),
+ tasks("Milestones","milestones",[],"blue"),
+ notes("My vision board notes","vision","peach")
+ );
+ }
+
+ else if(page==="Calendar"){
+ app.append(
+ calendar(),
+ tasks("Events — "+selected,"event-"+selected)
+ );
+ }
+
+ else if(page==="Dentistry"){
+ app.append(
+ tasks("Career goals","Dentistry",[],"green"),
+ tasks("Clinical revision","clinical",[],"blue"),
+ tasks("Job applications","jobs",[],"peach"),
+ notes("Clinical notes","clinical-notes","pink")
+ );
+ }
+
+ else if(page==="Money"){
+ app.append(
+ tasks("Financial goals","money-goals",[],"green"),
+ notes("Monthly budget — NOK","budget","peach",
+ "Income:\nExpenses:\nSavings:\nDebt:"),
+ tasks("Savings milestones","savings",[],"blue")
+ );
+ }
+
+ else if(page==="Glow up"){
+ app.append(
+ tasks("Health goals","health",[],"green"),
+ tasks("Beauty & self-care","beauty"),
+ notes("Wellness journal","wellness","peach")
+ );
+ }
+
+ else if(page==="Brain dump"){
+ app.append(
+ notes("Everything on my mind","brain-dump","peach"),
+ tasks("Ideas to explore","brain-ideas",[],"blue"),
+ tasks("Things to do later","later",[],"green")
+ );
+ }
+
+ else if(page==="My journal"){
+ app.append(
+ notes("Daily reflection","journal-"+today,"pink"),
+ notes("Gratitude","gratitude-"+today,"green"),
+ notes("Manifestations","manifestations","peach"),
+ notes("Weekly review","review","blue")
+ );
+ }
+
+ else if(page==="Habits"){
+ app.append(tasks("Daily habits",
+ "habits-"+today,defaultHabits));
+ const {w,content}=windowBox("Last seven days","green");
+ for(let i=6;i>=0;i--){
+ const d=new Date();
+ d.setDate(d.getDate()-i);
+ const list=data["habits-"+dateKey(d)]||[];
+ const n=list.filter(x=>x.done).length;
+ content.append(
+ el("p",dateKey(d)+" — "+n+" completed"),
+ progress(n,list.length||defaultHabits.length)
+ );
+ }
+ app.append(w);
+ }
+
+ else if(page==="Learning"){
+ app.append(
+ tasks("Learning goals","Personal Growth",[],"peach"),
+ tasks("Reading list","books",[],"pink"),
+ tasks("Mandarin","mandarin",[],"blue"),
+ notes("Ideas and discoveries","ideas","green")
+ );
+ }
+
+ else if(page==="Social life"){
+ app.append(
+ tasks("Upcoming experiences","social"),
+ tasks("Networking","network",[],"blue"),
+ notes("Friendships","friends","peach")
+ );
+ }
+
+ app.append(backup());
+}
+
+const iconArea=document.getElementById("icons");
+shortcuts.forEach(([name,symbol,color])=>{
+ const b=el("button",undefined,"shortcut");
+ b.append(
+ el("span",symbol,"symbol "+color),
+ el("span",name)
+ );
+ b.onclick=()=>openPage(name);
+ iconArea.append(b);
+});
+
+function clock(){
+ document.getElementById("clock").textContent=
+ new Date().toLocaleTimeString("en-GB",{
+ hour:"2-digit",minute:"2-digit"
+ });
+}
+clock();
+setInterval(clock,1000);
 render();
 </script>
 </body>
 </html>
-
