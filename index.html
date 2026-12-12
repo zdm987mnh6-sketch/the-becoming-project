@@ -1,1 +1,481 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Becoming Project</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f8efe7;
+  color: #502333;
+  font-family: Arial, sans-serif;
+}
+header {
+  background: #651c35;
+  color: #fff4e6;
+  padding: 32px 24px;
+}
+h1,h2,h3 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+}
+h1 { font-size: 38px; margin: 12px 0; }
+h2 { font-size: 30px; }
+small { letter-spacing: 2px; }
+nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 16px;
+  background: #fffaf4;
+}
+button {
+  background: #782e46;
+  color: white;
+  border: 0;
+  padding: 12px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+nav button { white-space: nowrap; }
+nav button.active {
+  background: #d9b3a2;
+  color: #502333;
+}
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 16px;
+}
+.card {
+  background: #fffaf5;
+  border: 1px solid #e5cfc5;
+  padding: 22px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+.wine {
+  background: #651c35;
+  color: #fff4e6;
+}
+input, textarea {
+  font: inherit;
+  color: #502333;
+  background: #fffaf5;
+  border: 1px solid #d9b3a2;
+  border-radius: 8px;
+  padding: 12px;
+}
+input:not([type=checkbox]),textarea {
+  width: 100%;
+  margin: 6px 0;
+}
+textarea { min-height: 180px; }
+input[type=checkbox] {
+  accent-color: #782e46;
+  width: 20px;
+  height: 20px;
+}
+.task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eadbd2;
+}
+.task span { flex: 1; overflow-wrap: anywhere; }
+.done { text-decoration: line-through; opacity: .5; }
+.delete {
+  background: transparent;
+  color: #782e46;
+  padding: 8px;
+}
+progress {
+  width: 100%;
+  height: 12px;
+  accent-color: #b78b60;
+}
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  gap: 4px;
+}
+.day {
+  background: #f0ddd4;
+  color: #502333;
+  border-radius: 6px;
+  min-height: 55px;
+  padding: 8px 2px;
+}
+.selected { outline: 2px solid #782e46; }
+footer {
+  text-align: center;
+  padding: 24px;
+  color: #986f75;
+  font-family: Georgia,serif;
+  font-style: italic;
+}
+</style>
+</head>
+<body>
+
+<header>
+<small>PERSONAL HQ · 2027</small>
+<h1>The Becoming Project</h1>
+<p>Designing a life I am excited to wake up to.</p>
+</header>
+
+<nav id="nav"></nav>
+<main id="app"></main>
+
+<footer>Discipline. Elegance. Independence. Ambition.</footer>
+
+<script>
+const key = "becoming-project-v1";
+let data = {};
+try {
+  data = JSON.parse(localStorage.getItem(key)) || {};
+} catch(e) {}
+
+function save() {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+  } catch(e) {
+    alert("Unable to save. Check browser storage settings.");
+  }
+}
+
+const tabs = [
+  "Overview","Today","Habits","Calendar",
+  "Dentistry","Finances","Health & Beauty",
+  "Personal Growth","Social Life","Journal"
+];
+
+const defaults = {
+  "Goals": [
+    "Become a confident dentist",
+    "Achieve financial independence",
+    "Become my healthiest self",
+    "Improve my communication skills",
+    "Build a fulfilling social life"
+  ],
+  "Habits": [
+    "Morning prayer",
+    "Get dressed and look polished",
+    "Eat a nutritious breakfast",
+    "Outdoor walk",
+    "Dental revision",
+    "Read 10 pages",
+    "Practise Mandarin",
+    "Evening self-care"
+  ],
+  "Dentistry": [
+    "Review clinical cases",
+    "Revise dental procedures",
+    "Develop clinical confidence",
+    "Explore dentistry and technology"
+  ],
+  "Personal Growth": [
+    "Read more books",
+    "Learn Mandarin",
+    "Improve communication",
+    "Develop new skills"
+  ]
+};
+
+function dateKey(d = new Date()) {
+  return d.getFullYear()+"-"+
+  String(d.getMonth()+1).padStart(2,"0")+"-"+
+  String(d.getDate()).padStart(2,"0");
+}
+
+let today = dateKey();
+let current = "Overview";
+let month = new Date();
+let selected = today;
+
+function el(tag,text,cls) {
+  const e = document.createElement(tag);
+  if(text !== undefined) e.textContent = text;
+  if(cls) e.className = cls;
+  return e;
+}
+
+function btn(text,action,cls) {
+  const b = el("button",text,cls);
+  b.onclick = action;
+  return b;
+}
+
+function card(title,cls="card") {
+  const c = el("section",undefined,cls);
+  c.append(el("h3",title));
+  return c;
+}
+
+function tasks(title,id,initial=[]) {
+  if(!Array.isArray(data[id])) {
+    data[id] = initial.map(text=>({text,done:false}));
+    save();
+  }
+  const c = card(title);
+  const list = data[id];
+  const count = list.filter(x=>x.done).length;
+  c.append(el("p",count+" / "+list.length+" completed"));
+  const progress = el("progress");
+  progress.max = list.length || 1;
+  progress.value = count;
+  c.append(progress);
+
+  list.forEach((item,i)=>{
+    const row = el("div",undefined,"task");
+    const check = el("input");
+    check.type = "checkbox";
+    check.checked = item.done;
+    check.onchange = ()=>{
+      item.done = check.checked;
+      save(); render();
+    };
+    const label = el("span",item.text,item.done?"done":"");
+    label.onclick = ()=>{
+      const value = prompt("Edit task",item.text);
+      if(value && value.trim()) {
+        item.text=value.trim();
+        save(); render();
+      }
+    };
+    row.append(check,label,btn("×",()=>{
+      list.splice(i,1);
+      save(); render();
+    },"delete"));
+    c.append(row);
+  });
+
+  const input = el("input");
+  input.placeholder = "Add something...";
+  const add = ()=>{
+    if(input.value.trim()) {
+      list.push({text:input.value.trim(),done:false});
+      save(); render();
+    }
+  };
+  input.onkeydown = e=>{
+    if(e.key==="Enter") add();
+  };
+  c.append(input,btn("+ Add",add));
+  return c;
+}
+
+function notes(title,id,placeholder) {
+  const c = card(title);
+  const area = el("textarea");
+  area.placeholder = placeholder;
+  area.value = data[id] || "";
+  area.oninput = ()=>{
+    data[id]=area.value;
+    save();
+  };
+  c.append(area);
+  return c;
+}
+
+function calendar() {
+  const c = card(month.toLocaleDateString("en-GB",{
+    month:"long",year:"numeric"
+  }));
+  c.append(
+    btn("←",()=>{
+      month.setMonth(month.getMonth()-1,1);
+      render();
+    }),
+    btn("Today",()=>{
+      month=new Date();
+      selected=today;
+      render();
+    }),
+    btn("→",()=>{
+      month.setMonth(month.getMonth()+1,1);
+      render();
+    })
+  );
+  const g = el("div",undefined,"calendar");
+  ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]
+  .forEach(d=>g.append(el("p",d)));
+  const y=month.getFullYear(),m=month.getMonth();
+  const offset=(new Date(y,m,1).getDay()+6)%7;
+  for(let i=0;i<offset;i++) g.append(el("div"));
+  const days=new Date(y,m+1,0).getDate();
+  for(let d=1;d<=days;d++) {
+    const id=dateKey(new Date(y,m,d));
+    const events=data["event-"+id] || [];
+    const b=btn(d+(events.length?" •":""),()=>{
+      selected=id;
+      render();
+    },"day"+(selected===id?" selected":""));
+    g.append(b);
+  }
+  c.append(g);
+  return c;
+}
+
+function render() {
+  today=dateKey();
+  const nav=document.getElementById("nav");
+  nav.replaceChildren();
+  tabs.forEach(t=>{
+    nav.append(btn(t,()=>{
+      current=t; render();
+    },t===current?"active":""));
+  });
+
+  const app=document.getElementById("app");
+  app.replaceChildren();
+  app.append(el("small",new Date().toLocaleDateString(
+    "en-GB",{weekday:"long",day:"numeric",
+    month:"long",year:"numeric"}).toUpperCase()));
+
+  app.append(el("h2",current==="Today"?
+    "Today's objectives":current));
+
+  if(current==="Overview") {
+    const intro=card("The vision","card wine");
+    intro.append(el("p",
+      "A successful career. A beautiful life. "+
+      "Financial freedom. Meaningful relationships. "+
+      "A stronger, wiser and more confident me."));
+    app.append(intro);
+    const g=el("div",undefined,"grid");
+    g.append(
+      tasks("2027 goals","Goals",defaults.Goals),
+      tasks("Today's priorities","today-"+today),
+      tasks("Upcoming milestones","milestones")
+    );
+    app.append(g);
+  }
+  else if(current==="Today") {
+    app.append(
+      tasks("Top priorities","today-"+today),
+      tasks("Morning","morning-"+today),
+      tasks("Afternoon","afternoon-"+today),
+      tasks("Evening","evening-"+today)
+    );
+  }
+  else if(current==="Habits") {
+    app.append(tasks("Daily non-negotiables",
+      "habits-"+today,defaults.Habits));
+    const c=card("Last seven days");
+    for(let i=6;i>=0;i--) {
+      const d=new Date();
+      d.setDate(d.getDate()-i);
+      const list=data["habits-"+dateKey(d)]||[];
+      const n=list.filter(x=>x.done).length;
+      c.append(el("p",dateKey(d)+" — "+n+
+        " / "+(list.length||defaults.Habits.length)));
+      const p=el("progress");
+      p.max=list.length||defaults.Habits.length;
+      p.value=n;
+      c.append(p);
+    }
+    app.append(c);
+  }
+  else if(current==="Calendar") {
+    app.append(calendar(),
+      tasks("Events — "+selected,"event-"+selected));
+  }
+  else if(current==="Dentistry") {
+    app.append(
+      tasks("Career goals","Dentistry",defaults.Dentistry),
+      tasks("Clinical revision","clinical"),
+      tasks("Job applications","jobs"),
+      notes("Clinical notes","clinical-notes",
+      "Procedures, cases and lessons learned...")
+    );
+  }
+  else if(current==="Finances") {
+    app.append(
+      tasks("Financial goals","money-goals"),
+      notes("Monthly budget — NOK","budget",
+      "Income:\nExpenses:\nSavings:\nDebt:"),
+      tasks("Savings milestones","savings")
+    );
+  }
+  else if(current==="Health & Beauty") {
+    app.append(
+      tasks("Health goals","health"),
+      tasks("Beauty and self-care","beauty"),
+      notes("Wellness journal","wellness",
+      "Nutrition, movement, sleep and self-care...")
+    );
+  }
+  else if(current==="Personal Growth") {
+    app.append(
+      tasks("Learning goals","Personal Growth",
+      defaults["Personal Growth"]),
+      tasks("Reading list","books"),
+      tasks("Mandarin","mandarin"),
+      notes("Ideas and discoveries","ideas","What I learned...")
+    );
+  }
+  else if(current==="Social Life") {
+    app.append(
+      tasks("Upcoming experiences","social"),
+      tasks("Networking goals","network"),
+      notes("Friendships and connections","friends",
+      "People I want to connect with...")
+    );
+  }
+  else if(current==="Journal") {
+    app.append(
+      notes("Daily reflection","journal-"+today,
+      "How am I feeling today?"),
+      notes("Gratitude","gratitude-"+today,
+      "What am I grateful for?"),
+      notes("Manifestations","manifestations",
+      "What am I working towards?"),
+      notes("Weekly review","review",
+      "What went well? What can I improve?")
+    );
+  }
+
+  const backup=card("My data");
+  backup.append(btn("Export backup",()=>{
+    const blob=new Blob([JSON.stringify(data,null,2)],
+      {type:"application/json"});
+    const url=URL.createObjectURL(blob);
+    const a=el("a");
+    a.href=url;
+    a.download="becoming-backup.json";
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }));
+  const file=el("input");
+  file.type="file";
+  file.accept=".json";
+  file.style.display="none";
+  file.onchange=async()=>{
+    try {
+      const restored=JSON.parse(await file.files[0].text());
+      if(!restored || typeof restored!=="object" ||
+      Array.isArray(restored)) throw Error();
+      if(confirm("Replace current data with this backup?")){
+        data=restored; save(); render();
+      }
+    } catch(e){alert("Invalid backup file.");}
+  };
+  backup.append(btn("Import backup",()=>file.click()),file);
+  app.append(backup);
+}
+render();
+</script>
+</body>
+</html>
+
